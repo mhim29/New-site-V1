@@ -1,0 +1,80 @@
+/* ==========================================================================
+   TOKENS DESIGN OFFICIELS — CERCLE INTERNATIONAL – CHÂTEAU DE MIREMONT
+   Conformité stricte : Charte Graphique v2.1 & Guide de Style UI (WCAG 2.1)
+   Aucune couleur d'audit obsolète · Police Waterfall définitivement purgée
+   ========================================================================== */
+
+/* Fallback local pour les polices critiques (fonctionne aussi hors ligne) */
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/PlayfairDisplay.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/PlayfairDisplay-Italic.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Allison';
+  src: url('../assets/fonts/Allison.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 1. SOCLE CHROMATIQUE PARENT (MARQUE MÈRE — 5 TEINTES FONDATRICES) */
+  --miremont-blue-night: #001F3F;     /* Fond structurel, header, footer, médaillons (22–25%) */
+  --miremont-blue-deep: #00152B;      /* Nuance interne subtile pour bordures/profondeur sur fond bleu */
+  --miremont-cream: #F5F0E6;          /* Fond de lecture principal (>= 50% surface) */
+  --miremont-cream-elevated: rgba(107, 91, 77, 0.07); /* Voile Taupe Chaud 7% sur Crème (100% 8 teintes officielles) */
+  --miremont-gold-ui: #CFA658;        /* Or Solaire Satiné : pictos SVG, filets, accents UI */
+  --miremont-charcoal: #2C2C2C;       /* Typographie principale sur crème (12,4:1 AAA) */
+  --miremont-taupe: #6B5B4D;          /* Textes secondaires, métadonnées, filets (5,8:1 AA) */
+
+  /* 2. SPECTRE OR D'APPARAT (RÉSERVÉ EMBLÈME V4.6.1 & FILETS D'APPARAT) */
+  --miremont-gold-light: #E2C485;     /* Reflet solaire supérieur */
+  --miremont-gold-mid: #CFA658;       /* Cœur doré impérial */
+  --miremont-gold-shadow: #967232;    /* Patine d'ombre bronze */
+
+  /* 3. SIGNATURES CHROMATIQUES SECTORIELLES (ACCENTS <= 2% SUR MARQUE MÈRE) */
+  --miremont-slate: #6B7B8D;          /* Centre d'Affaires International */
+  --miremont-champagne: #D4B896;      /* Cérémonies & Événements */
+  --miremont-bordeaux: #5C1A2E;       /* Académie */
+
+  /* 4. BORDURES ET SURFACES TRANSLUCIDES CALIBRÉES */
+  --border-on-cream: rgba(107, 91, 77, 0.22);
+  --border-on-cream-strong: rgba(107, 91, 77, 0.42);
+  --border-on-navy: rgba(207, 166, 88, 0.28);
+  --border-on-navy-subtle: rgba(245, 240, 230, 0.14);
+  --surface-events-tint: rgba(212, 184, 150, 0.09);
+
+  /* 5. TYPOGRAPHIES OFFICIELLES */
+  --font-serif-titles: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script-auth: 'Allison', cursive;
+
+  /* 6. ÉCHELLE MODULAIRE D'ESPACEMENT (PAS DE 8 PX) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* 7. GRILLE & TRANSITIONS */
+  --container-max-width: 1280px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --transition-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,834 @@
+/* ==========================================================================
+   Prototype Comité — Roue 3D Interactive (Charte Château de Miremont)
+   Palette stricte : Bleu Nuit #001F3F, Crème #F5F0E6, Or #CFA658,
+   Charbon #2C2C2C, Taupe #6B5B4D (Zéro blanc pur #FFFFFF)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('fonts/PlayfairDisplay-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+
+:root {
+  --navy: #001F3F;
+  --navy-deep: #001329;
+  --cream: #F5F0E6;
+  --cream-soft: #EDE6D6;
+  --gold: #CFA658;
+  --gold-light: #E2C485;
+  --charcoal: #2C2C2C;
+  --taupe: #6B5B4D;
+  --taupe-tint: rgba(107, 91, 77, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: radial-gradient(circle at 50% 35%, #0A2E54 0%, var(--navy) 55%, var(--navy-deep) 100%);
+  color: var(--cream);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 44px;
+  border-bottom: 1px solid rgba(207, 166, 88, 0.22);
+  background: rgba(0, 19, 41, 0.55);
+  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand-text h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+}
+
+.brand-text span {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-pill {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(207, 166, 88, 0.55);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-pill:hover,
+.btn-pill.active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+/* Intro banner */
+.hero-intro {
+  text-align: center;
+  padding: 28px 24px 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-intro .eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.hero-intro h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.hero-intro p {
+  font-size: 0.92rem;
+  color: rgba(245, 240, 230, 0.76);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 3D Wheel Stage */
+.wheel-stage {
+  position: relative;
+  flex: 1;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+}
+
+.wheel-stage:active { cursor: grabbing; }
+
+/* Subtle golden orbital ring behind portraits */
+.orbit-halo {
+  position: absolute;
+  width: min(82vw, 940px);
+  height: min(32vw, 310px);
+  border-radius: 50%;
+  border: 1px solid rgba(207, 166, 88, 0.28);
+  box-shadow: 0 0 60px rgba(207, 166, 88, 0.08) inset;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.wheel-center-hint {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.wheel-center-hint span {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wheel-center-hint small {
+  font-size: 0.78rem;
+  color: rgba(245, 240, 230, 0.7);
+}
+
+.wheel-ring {
+  position: relative;
+  width: 100%;
+  height: 520px;
+}
+
+/* Individual Portrait Card on the 3D Wheel */
+.member-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 138px;
+  height: 138px;
+  margin-left: -69px;
+  margin-top: -69px;
+  border-radius: 16px;
+  overflow: visible;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.member-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(207, 166, 88, 0.45);
+  background: var(--navy-deep);
+  box-shadow: 0 14px 32px rgba(0, 10, 22, 0.55);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.member-card:hover .member-card-inner {
+  border-color: var(--gold-light);
+  transform: scale(1.08);
+  box-shadow: 0 18px 40px rgba(0, 10, 22, 0.75), 0 0 0 3px rgba(207, 166, 88, 0.25);
+}
+
+.member-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Hover Tooltip */
+.member-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(0, 10, 22, 0.45);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+  text-align: center;
+}
+
+.member-tooltip strong {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+
+.member-tooltip span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--taupe);
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-card:hover .member-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   3-Click Overlay (State 1: Portrait + Summary | State 2: Full Bio)
+   ========================================================================== */
+.focus-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 15, 34, 0.76);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+
+.focus-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.focus-card {
+  background: var(--cream);
+  color: var(--charcoal);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  box-shadow: 0 28px 70px rgba(0, 8, 20, 0.65);
+  max-width: 520px;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  transform: scale(0.92);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.35s ease;
+}
+
+.focus-backdrop.open .focus-card { transform: scale(1); }
+
+.focus-card.expanded {
+  max-width: 780px;
+}
+
+.focus-body {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  padding: 28px;
+  align-items: start;
+}
+
+.focus-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 31, 63, 0.22);
+}
+
+.focus-meta .step-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  background: var(--taupe-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.focus-meta h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.focus-meta .role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--taupe);
+  margin-bottom: 14px;
+}
+
+.focus-meta .summary-text,
+.focus-meta .full-bio-text {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+  white-space: pre-line;
+}
+
+.focus-meta .full-bio-text {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(107, 91, 77, 0.25);
+}
+
+.focus-card.expanded .full-bio-text {
+  display: block;
+}
+
+.focus-footer {
+  background: var(--cream-soft);
+  padding: 13px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(107, 91, 77, 0.2);
+  font-size: 0.82rem;
+  color: var(--taupe);
+}
+
+.focus-footer .cta-hint {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Directory Fallback View (Vue Annuaire)
+   ========================================================================== */
+.directory-view {
+  display: none;
+  max-width: 1180px;
+  width: 100%;
+  margin: 16px auto 48px;
+  padding: 0 32px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.directory-view.active { display: grid; }
+.wheel-stage.hidden { display: none; }
+
+.dir-card {
+  background: rgba(245, 240, 230, 0.06);
+  border: 1px solid rgba(207, 166, 88, 0.28);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.dir-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  background: rgba(245, 240, 230, 0.12);
+}
+
+.dir-card img {
+  width: 128px;
+  height: 128px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1.5px solid rgba(207, 166, 88, 0.55);
+  margin-bottom: 12px;
+}
+
+.dir-card h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.dir-card p {
+  font-size: 0.78rem;
+  color: var(--gold-light);
+}
+
+.stage-hint {
+  text-align: center;
+  padding: 6px 24px 36px;
+  font-size: 0.8rem;
+  color: rgba(245, 240, 230, 0.62);
+}
+
+/* Sector Filter Bar */
+.sector-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.filter-chip {
+  background: rgba(245, 240, 230, 0.06);
+  color: var(--cream);
+  border: 1px solid rgba(207, 166, 88, 0.35);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--gold-light);
+  background: rgba(207, 166, 88, 0.16);
+}
+
+.filter-chip.active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Section Membres d'Honneur — Style éditorial Comptoir de Miremont
+   Fond Crème Papier d'Art #F5F0E6, zoom léger sur photos au survol
+   ========================================================================== */
+.honneur-section {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: 76px 32px 92px;
+  border-top: 2px solid var(--gold);
+}
+
+.honneur-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.honneur-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 48px;
+}
+
+.honneur-eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 10px;
+}
+
+.honneur-header h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.honneur-rule {
+  width: 64px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 0 auto 16px;
+}
+
+.honneur-lead {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--taupe);
+}
+
+/* Marraine — Carte éditoriale mise en majesté en haut */
+.marraine-slot {
+  margin-bottom: 44px;
+}
+
+.marraine-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background: var(--cream-soft);
+  border: 1px solid rgba(107, 91, 77, 0.24);
+  border-top: 3px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.marraine-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 20px 46px rgba(0, 31, 63, 0.12);
+}
+
+.marraine-media {
+  overflow: hidden;
+  background: var(--navy);
+  aspect-ratio: 1 / 1;
+}
+
+.marraine-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marraine-card:hover .marraine-media img {
+  transform: scale(1.06);
+}
+
+.marraine-content {
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.honneur-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: rgba(207, 166, 88, 0.24);
+  border: 1px solid rgba(207, 166, 88, 0.55);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.marraine-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.marraine-content p {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+
+.honneur-cta {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid var(--gold);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+
+/* Grille flex des autres Membres d'Honneur — 2 lignes de 5 sur grand écran */
+.honneur-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+
+.honneur-card {
+  flex: 0 1 calc((100% - 88px) / 5);
+  min-width: 210px;
+  background: var(--cream-soft);
+  border: 1px solid rgba(107, 91, 77, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.honneur-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(0, 31, 63, 0.11);
+}
+
+.honneur-media {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--navy);
+}
+
+.honneur-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.honneur-card:hover .honneur-media img {
+  transform: scale(1.06);
+}
+
+.honneur-card-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.honneur-card-body h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.honneur-card-body .honneur-role {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 6px;
+}
+
+.honneur-card-body .honneur-keywords {
+  font-size: 0.82rem;
+  color: var(--charcoal);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+@media (max-width: 1180px) {
+  .honneur-card { flex: 0 1 calc((100% - 44px) / 3); }
+}
+
+@media (max-width: 780px) {
+  .honneur-card { flex: 0 1 calc((100% - 22px) / 2); }
+  .marraine-card { grid-template-columns: 1fr; }
+  .marraine-content { padding: 24px; }
+}
+
+@media (max-width: 520px) {
+  .honneur-card { flex: 0 1 100%; }
+}
+
+@media (max-width: 680px) {
+  .site-header { padding: 16px 20px; flex-direction: column; gap: 12px; }
+  .focus-body { grid-template-columns: 1fr; text-align: center; }
+  .focus-photo { margin: 0 auto; }
+}
+
+/* ==========================================================================
+   INTÉGRATION NATIVE MODÈLE 4 + MENU FILTRES À DROITE SUR PC
+   ========================================================================== */
+body.page-comite {
+  background: #001F3F;
+  color: #F5F0E6;
+}
+
+.comite-top-section {
+  padding: 7.5rem 1.5rem 1.25rem;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.comite-top-section h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  font-weight: 400;
+  color: #F5F0E6;
+  margin: 0.35rem 0 0;
+}
+
+.comite-workspace {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.comite-stage-col {
+  min-width: 0;
+}
+
+.comite-filters-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comite-filters-title {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C5A059;
+  margin: 0 0 0.25rem;
+}
+
+@media (min-width: 1024px) {
+  .comite-workspace {
+    grid-template-columns: 1fr 240px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .comite-filters-aside {
+    position: sticky;
+    top: 7.5rem;
+    padding: 1.25rem 0 1.25rem 1.5rem;
+    border-left: 1px solid rgba(197, 160, 89, 0.32);
+    margin-top: 2rem;
+  }
+
+  .comite-filters-aside .sector-filters {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .comite-filters-aside .sector-btn,
+  .comite-filters-aside .sector-filters button {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+}
+
+.stage-hint {
+  max-width: 1100px;
+  margin: 0.5rem auto 2.5rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  line-height: 1.65;
+}
+
+
+/* Vue Annuaire : photos rondes et centrées */
+.dir-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dir-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  margin: 0 auto 0.9rem;
+  border: 2px solid #C5A059;
+}

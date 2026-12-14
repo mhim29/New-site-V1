@@ -1,0 +1,1264 @@
+/* ==========================================================================
+   PAGES INTERNES & COMPOSANTS PARTAGÉS — CERCLE INTERNATIONAL DU CHÂTEAU DE MIREMONT
+   Palette stricte 8 couleurs (zéro #FFFFFF : Crème #F5F0E6 uniquement)
+   ========================================================================== */
+
+:root {
+  --m-navy: #001F3F;
+  --m-navy-deep: #00152B;
+  --m-cream: #F5F0E6;
+  --m-cream-tint: rgba(245, 240, 230, 0.08);
+  --m-gold: #C5A059;
+  --m-gold-soft: rgba(197, 160, 89, 0.25);
+  --m-bordeaux: #6B1D2A;
+  --m-taupe: #6B5B4D;
+  --m-ink: #1C1917;
+}
+
+/* --- En-tête des pages internes --- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--m-navy-deep) 0%, var(--m-navy) 100%);
+  color: var(--m-cream);
+  padding: 9.5rem 0 4.5rem;
+  border-bottom: 1px solid var(--m-gold-soft);
+}
+
+.page-hero--compact {
+  padding: 8.5rem 0 3.5rem;
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 52rem;
+}
+
+.page-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 230, 0.72);
+  margin-bottom: 1.5rem;
+}
+
+.page-breadcrumb a {
+  color: var(--m-gold);
+  text-decoration: none;
+}
+
+.page-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.page-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m-gold);
+  margin-bottom: 0.9rem;
+}
+
+.page-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--m-cream);
+  margin: 0 0 1.1rem;
+}
+
+.page-lead {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: rgba(245, 240, 230, 0.88);
+  max-width: 44rem;
+  margin: 0;
+}
+
+/* --- Sphère WebGL discrète en arrière-plan --- */
+.webgl-meridians {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+/* --- Cachets de cire (4 couleurs) --- */
+.wax-seal {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wax-seal--lg {
+  width: 78px;
+  height: 78px;
+}
+
+.wax-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.wax-card {
+  background: rgba(107, 91, 77, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.32);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.wax-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--m-gold);
+}
+
+.wax-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--m-navy);
+}
+
+.wax-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--m-ink);
+}
+
+/* --- Sections éditoriales Crème & Bleu Nuit --- */
+.section-cream {
+  background: var(--m-cream);
+  color: var(--m-ink);
+  padding: 4.5rem 0;
+}
+
+.section-navy {
+  background: var(--m-navy);
+  color: var(--m-cream);
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.section-cream .section-title {
+  color: var(--m-navy);
+}
+
+.section-navy .section-title {
+  color: var(--m-cream);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.card-editorial {
+  background: rgba(107, 91, 77, 0.07);
+  border: 1px solid rgba(107, 91, 77, 0.22);
+  padding: 1.85rem;
+}
+
+.section-navy .card-editorial {
+  background: rgba(245, 240, 230, 0.05);
+  border-color: var(--m-gold-soft);
+}
+
+.card-editorial h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  margin: 0 0 0.75rem;
+  color: var(--m-navy);
+}
+
+.section-navy .card-editorial h3 {
+  color: var(--m-gold);
+}
+
+.card-editorial ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  line-height: 1.7;
+}
+
+/* --- Tableau des 4 salons --- */
+.salons-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-size: 0.96rem;
+}
+
+.salons-table th,
+.salons-table td {
+  text-align: left;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid rgba(107, 91, 77, 0.24);
+}
+
+.salons-table th {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m-navy);
+  background: rgba(107, 91, 77, 0.1);
+}
+
+.salons-table td strong {
+  color: var(--m-navy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.badge-devis {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--m-gold);
+  color: var(--m-navy);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(197, 160, 89, 0.14);
+}
+
+.section-navy .badge-devis {
+  color: var(--m-gold);
+  background: rgba(197, 160, 89, 0.12);
+}
+
+/* --- Boutons sobres --- */
+.btn-miremont {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--m-navy);
+  color: var(--m-cream);
+  border: 1px solid var(--m-navy);
+  text-decoration: none;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-miremont:hover,
+.btn-miremont:focus-visible {
+  background: var(--m-gold);
+  border-color: var(--m-gold);
+  color: var(--m-navy-deep);
+}
+
+/* Couleurs de survol strictes par rubrique */
+body.theme-academy .btn-miremont:hover,
+body.theme-academy .btn-miremont:focus-visible {
+  background: var(--m-bordeaux);
+  border-color: var(--m-bordeaux);
+  color: var(--m-cream);
+}
+
+body.theme-events .btn-miremont:hover,
+body.theme-events .btn-miremont:focus-visible {
+  background: #D2B48C;
+  border-color: #D2B48C;
+  color: var(--m-navy-deep);
+}
+
+body.theme-business .btn-miremont:hover,
+body.theme-business .btn-miremont:focus-visible {
+  background: #6E7A85;
+  border-color: #6E7A85;
+  color: var(--m-cream);
+}
+
+.btn-miremont--gold {
+  background: var(--m-gold);
+  border-color: var(--m-gold);
+  color: var(--m-navy-deep);
+  font-weight: 600;
+}
+
+.btn-miremont--gold:hover,
+.btn-miremont--gold:focus-visible {
+  background: var(--m-cream);
+  border-color: var(--m-cream);
+  color: var(--m-navy-deep);
+}
+
+.btn-miremont--outline {
+  background: transparent;
+  color: var(--m-navy);
+  border: 1px solid var(--m-navy);
+}
+
+.section-navy .btn-miremont--outline {
+  color: var(--m-cream);
+  border-color: var(--m-gold);
+}
+
+/* --- Nos News (Blog) --- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-pill {
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(0, 31, 63, 0.28);
+  background: transparent;
+  color: var(--m-navy);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filter-pill[aria-pressed="true"],
+.filter-pill:hover {
+  background: var(--m-navy);
+  color: var(--m-cream);
+  border-color: var(--m-navy);
+}
+
+.news-card {
+  background: rgba(107, 91, 77, 0.06);
+  border: 1px solid rgba(107, 91, 77, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.news-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.news-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.news-meta {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-gold);
+  font-weight: 600;
+}
+
+.news-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--m-navy);
+}
+
+/* --- Formulaires (Contact, Newsletter, Intranet) --- */
+.form-grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--m-navy);
+}
+
+.section-navy .form-field label {
+  color: var(--m-gold);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgba(0, 31, 63, 0.3);
+  background: var(--m-cream);
+  color: var(--m-ink);
+  font: inherit;
+  font-size: 0.96rem;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--m-gold);
+  outline-offset: 2px;
+}
+
+.form-status {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--m-navy);
+  font-weight: 500;
+}
+
+.section-navy .form-status {
+  color: var(--m-gold);
+}
+
+/* --- Carte Google Maps RGPD (clic pour charger) --- */
+.map-consent-box {
+  background: rgba(0, 31, 63, 0.06);
+  border: 1px solid rgba(0, 31, 63, 0.22);
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.map-consent-box iframe {
+  width: 100%;
+  height: 340px;
+  border: 0;
+}
+
+/* --- Intranet Affaires --- */
+.deal-card {
+  background: rgba(107, 91, 77, 0.07);
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.deal-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  background: var(--m-navy);
+  color: var(--m-gold);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.deal-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  margin: 0;
+  color: var(--m-navy);
+  font-size: 1.25rem;
+}
+
+/* --- Pied de page unifié + Newsletter --- */
+.site-footer {
+  background: var(--m-navy-deep);
+  color: var(--m-cream);
+  border-top: 1px solid var(--m-gold-soft);
+  padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--m-gold);
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-links a {
+  color: rgba(245, 240, 230, 0.85);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.footer-links a:hover {
+  color: var(--m-gold);
+}
+
+.newsletter-inline {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.newsletter-inline input {
+  flex: 1 1 180px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--m-gold-soft);
+  background: rgba(245, 240, 230, 0.08);
+  color: var(--m-cream);
+  font: inherit;
+}
+
+.newsletter-inline input::placeholder {
+  color: rgba(245, 240, 230, 0.6);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(245, 240, 230, 0.14);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: rgba(245, 240, 230, 0.72);
+}
+
+.footer-bottom a {
+  color: var(--m-gold);
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* --- Accessibilité focus global --- */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--m-gold);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   EXTENSION ESPRIT MODÈLE 4 SUR TOUTES LES PAGES INTERNES
+   Hero photographique dézoom, cadres décalés or/couleur, textes glissants & 90°
+   ========================================================================== */
+.page-hero--photo {
+  min-height: 52vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 10rem 0 4.5rem;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.page-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  transform: scale(1.08);
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+.page-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 21, 43, 0.55) 0%, rgba(0, 31, 63, 0.88) 100%);
+}
+
+/* Cadre éditorial Modèle 4 : aplat coloré décalé + filet or + zoom doux au survol */
+.m4-photo-frame {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.m4-photo-frame::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 78%;
+  height: 78%;
+  background: var(--frame-accent, #5C728A);
+  z-index: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m4-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 14px -10px -10px 14px;
+  border: 1px solid var(--m-gold);
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m4-photo-frame:hover::before {
+  transform: translate(6px, 6px);
+}
+
+.m4-photo-frame:hover::after {
+  transform: translate(-5px, -5px);
+}
+
+.m4-photo-frame img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.m4-photo-frame--business { --frame-accent: #5C728A; }
+.m4-photo-frame--events   { --frame-accent: #D2B48C; }
+.m4-photo-frame--academy  { --frame-accent: #6B1D2A; }
+.m4-photo-frame--navy     { --frame-accent: #001F3F; }
+
+/* Bandeau typographique glissant pour pages internes */
+.m4-inner-kinetic {
+  background: var(--m-cream);
+  padding: 2.75rem 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(107, 91, 77, 0.18);
+}
+
+.m4-inner-kinetic-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.m4-inner-kinetic-ghost {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  color: rgba(0, 31, 63, 0.13);
+  line-height: 1.05;
+  white-space: nowrap;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.m4-inner-kinetic .m4-kinetic-top {
+  transform: translate3d(var(--slide-right, -32px), 0, 0);
+}
+
+.m4-inner-kinetic .m4-kinetic-bottom {
+  transform: translate3d(var(--slide-left, 32px), 0, 0);
+}
+
+.m4-inner-kinetic-core {
+  font-size: 0.92rem;
+  letter-spacing: var(--title-track, 0.26em);
+  text-transform: uppercase;
+  color: var(--m-navy);
+  border-left: 1px solid var(--m-gold);
+  padding-left: 1rem;
+  transition: letter-spacing 0.08s linear;
+}
+
+/* Mot vertical à 90° mouvant */
+.m4-vertical-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.m4-vertical-word {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(197, 160, 89, 0.45);
+  user-select: none;
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  .m4-vertical-showcase {
+    grid-template-columns: 1fr;
+  }
+  .m4-vertical-word {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.35rem;
+  }
+}
+
+
+/* ==========================================================================
+   MEMBRES D'HONNEUR — ESPRIT DU CERCLE (PORTRAITS EN CERCLE + 1ER CLIC BIO / 2E CLIC FERMER)
+   ========================================================================== */
+.honneur-section {
+  background: var(--m-cream);
+  color: var(--m-ink);
+  padding: 4.5rem 0 5.5rem;
+  border-top: 2px solid var(--m-gold);
+}
+
+.honneur-header {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 3rem;
+}
+
+.honneur-rule {
+  width: 64px;
+  height: 1.5px;
+  background: var(--m-gold);
+  margin: 0.9rem auto 1rem;
+}
+
+.marraine-slot {
+  margin-bottom: 2.75rem;
+}
+
+.marraine-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: rgba(107, 91, 77, 0.06);
+  border: 1px solid rgba(107, 91, 77, 0.24);
+  border-top: 3px solid var(--m-gold);
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.marraine-card:hover,
+.marraine-card.is-open {
+  border-color: var(--m-gold);
+  box-shadow: 0 18px 42px rgba(0, 31, 63, 0.12);
+}
+
+.honneur-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--m-gold);
+  background: var(--m-navy);
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.marraine-card .honneur-avatar {
+  width: 210px;
+  height: 210px;
+}
+
+.honneur-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marraine-card:hover .honneur-avatar img,
+.honneur-card:hover .honneur-avatar img {
+  transform: scale(1.06);
+}
+
+.honneur-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--m-navy);
+  background: rgba(197, 160, 89, 0.22);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.honneur-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.honneur-card {
+  background: rgba(107, 91, 77, 0.06);
+  border: 1px solid rgba(107, 91, 77, 0.22);
+  border-radius: 14px;
+  padding: 1.75rem 1.4rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.honneur-card:hover,
+.honneur-card.is-open {
+  transform: translateY(-3px);
+  border-color: var(--m-gold);
+  box-shadow: 0 14px 32px rgba(0, 31, 63, 0.1);
+}
+
+.honneur-card h3,
+.marraine-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--m-navy);
+  margin: 1rem 0 0.35rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.marraine-card h3 {
+  margin-top: 0;
+  font-size: 1.65rem;
+}
+
+.honneur-role {
+  font-size: 0.88rem;
+  color: var(--m-taupe);
+  margin: 0 0 0.85rem;
+  line-height: 1.45;
+}
+
+.honneur-cta {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--m-navy);
+  border-bottom: 1px solid var(--m-gold);
+  padding-bottom: 2px;
+}
+
+.honneur-bio {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(197, 160, 89, 0.45);
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--m-ink);
+}
+
+.honneur-bio p {
+  margin: 0 0 0.65rem;
+}
+
+.honneur-bio p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .marraine-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+
+/* ==========================================================================
+   MODALE BIOGRAPHIE COMPLÈTE — MEMBRES D'HONNEUR (FOND FLOUTÉ + PHOTO RONDE)
+   ========================================================================== */
+.honneur-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 21, 43, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.honneur-modal-backdrop[hidden] {
+  display: none;
+}
+
+.honneur-modal-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--m-cream);
+  color: var(--m-ink);
+  border-radius: 16px;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 0 28px 70px rgba(0, 15, 34, 0.45);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.honneur-modal-body {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 2rem;
+  padding: 2.25rem 2.25rem 1.75rem;
+  align-items: start;
+}
+
+.honneur-modal-avatar {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--m-gold);
+  background: var(--m-navy);
+  box-shadow: 0 8px 24px rgba(0, 31, 63, 0.16);
+}
+
+.honneur-modal-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.honneur-modal-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m-taupe);
+  background: rgba(107, 91, 77, 0.12);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.honneur-modal-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  color: var(--m-navy);
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+}
+
+.honneur-modal-role {
+  font-size: 0.9rem;
+  color: var(--m-taupe);
+  margin: 0 0 1rem;
+}
+
+.honneur-modal-resume {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--m-ink);
+  margin: 0 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(107, 91, 77, 0.22);
+}
+
+.honneur-modal-bio {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--m-ink);
+}
+
+.honneur-modal-bio p {
+  margin: 0 0 0.75rem;
+}
+
+.honneur-modal-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.honneur-modal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem 2.25rem;
+  background: rgba(107, 91, 77, 0.08);
+  border-top: 1px solid rgba(107, 91, 77, 0.16);
+  font-size: 0.82rem;
+  color: var(--m-taupe);
+}
+
+.honneur-modal-close-hint {
+  color: var(--m-navy);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .honneur-modal-body {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 1.75rem 1.4rem;
+  }
+  .honneur-modal-avatar {
+    margin: 0 auto;
+  }
+  .honneur-modal-bio,
+  .honneur-modal-resume {
+    text-align: left;
+  }
+  .honneur-modal-foot {
+    padding: 0.85rem 1.4rem;
+  }
+}
+
+
+/* Couleurs des bandeaux typographiques glissants selon chaque pilier (semi-transparence) */
+body.theme-business .m4-inner-kinetic-ghost {
+  color: rgba(92, 114, 138, 0.26);
+}
+body.theme-business .m4-inner-kinetic-core {
+  border-left-color: #5C728A;
+}
+
+body.theme-events .m4-inner-kinetic-ghost {
+  color: rgba(210, 180, 140, 0.48);
+}
+body.theme-events .m4-inner-kinetic-core {
+  border-left-color: #D2B48C;
+}
+
+body.theme-academy .m4-inner-kinetic-ghost {
+  color: rgba(107, 29, 42, 0.22);
+}
+body.theme-academy .m4-inner-kinetic-core {
+  border-left-color: #6B1D2A;
+}
+
+
+/* Grille 2x2 stricte pour les 4 pôles (Centre d'Affaires, Événements, Académie) */
+.pillar-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.pillar-card {
+  background: rgba(107, 91, 77, 0.06);
+  border: 1px solid rgba(107, 91, 77, 0.2);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pillar-card-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--m-navy);
+  margin: 0 0 0.75rem;
+}
+
+.pillar-card-content p,
+.pillar-card-content ul {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--m-ink);
+}
+
+.pillar-card-content ul {
+  padding-left: 1.15rem;
+}
+
+@media (max-width: 780px) {
+  .pillar-grid-2x2 {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+
+/* Cachets de cire en bas à droite des 4 encarts des 3 pages de L'Écosystème */
+.pillar-card {
+  position: relative;
+  padding-bottom: 3.5rem;
+}
+
+.pillar-card::after {
+  content: '';
+  position: absolute;
+  right: 1.15rem;
+  bottom: 0.95rem;
+  width: 54px;
+  height: 54px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.92;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.pillar-card:hover::after {
+  transform: scale(1.08) rotate(-4deg);
+  opacity: 1;
+}
+
+body.theme-business .pillar-card::after {
+  background-image: url('../assets/images/sceau-gris.webp');
+}
+
+body.theme-events .pillar-card::after {
+  background-image: url('../assets/images/sceau-champagne.webp');
+}
+
+body.theme-academy .pillar-card::after {
+  background-image: url('../assets/images/sceau-bordeaux.webp');
+}
+
+
+/* Logo officiel dans le Hero des pages internes (128x128 à gauche du texte, sans ombre extérieure) */
+.page-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.page-hero-logo {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .page-hero-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+}
+
+/* Miniature vidéo cliquable — Le Journal du Cercle */
+.video-thumb-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--m-navy-deep);
+  border: 1px solid rgba(197, 160, 89, 0.42);
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+}
+
+.video-thumb-box img,
+.video-thumb-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-play-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(0, 21, 43, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  color: var(--m-cream);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.video-play-btn:hover {
+  background: rgba(0, 21, 43, 0.5);
+}
+
+.video-play-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(197, 160, 89, 0.92);
+  color: var(--m-navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.video-play-btn:hover .video-play-circle {
+  transform: scale(1.08);
+  background: var(--m-cream);
+}
+
+.video-play-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  background: rgba(0, 21, 43, 0.78);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+}

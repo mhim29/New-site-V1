@@ -1,0 +1,1121 @@
+/* ==========================================================================
+   BASE PARTAGÉE & COMPOSANTS NORMATIFS — CHÂTEAU DE MIREMONT
+   Externalisé · Mobile-first · Accessibilité WCAG 2.1 AA / AAA
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--miremont-cream);
+  color: var(--miremont-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--miremont-charcoal);
+  background-color: var(--miremont-cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ==========================================================================
+   ACCESSIBILITÉ : LIEN D'ÉVITEMENT & FOCUS CLAVIER FRANC
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--space-2);
+  z-index: 1000;
+  padding: 12px 20px;
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  border: 2px solid var(--miremont-gold-ui);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: top var(--transition-smooth);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+  outline: 2px solid var(--miremont-gold-ui);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--miremont-blue-night);
+  outline-offset: 3px;
+}
+
+.surface-navy :focus-visible,
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--miremont-gold-ui);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   CONTENEUR CENTRÉ RESPONSIVE (MAX-WIDTH 1280PX)
+   ========================================================================== */
+.container-miremont {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .container-miremont {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-miremont {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   HIÉRARCHIE TYPOGRAPHIQUE NORMATIVE (PLAYFAIR DISPLAY + PLUS JAKARTA SANS)
+   ========================================================================== */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif-titles);
+  font-weight: 600;
+  margin: 0;
+  color: inherit;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--miremont-taupe);
+}
+
+.surface-navy .eyebrow {
+  color: var(--miremont-gold-ui);
+}
+
+/* Filet d'ancrage : jamais d'or nu sur crème -> Taupe sur crème, Or Solaire sur Bleu Nuit */
+.rule-accent {
+  width: 56px;
+  height: 2px;
+  background-color: var(--miremont-blue-night);
+  margin-top: var(--space-2);
+}
+
+.surface-navy .rule-accent {
+  background-color: var(--miremont-gold-ui);
+}
+
+/* Signature manuscrite d'honneur — Allison exclusivement */
+.signature-honneur {
+  font-family: var(--font-script-auth);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  color: var(--miremont-blue-night);
+}
+
+.surface-navy .signature-honneur {
+  color: var(--miremont-gold-light);
+}
+
+/* ==========================================================================
+   COMPOSANT NORMATIF : MÉDAILLON D'ANCRAGE POUR PICTOGRAMME OR (.icon-gold-badge)
+   Garantit un contraste 7,2:1 (WCAG AAA) sur fond Crème #F5F0E6
+   ========================================================================== */
+.icon-gold-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-gold-ui);
+  flex-shrink: 0;
+  border: 1px solid rgba(207, 166, 88, 0.35);
+}
+
+.icon-gold-badge svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--miremont-gold-ui);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-gold-badge--sm {
+  width: 44px;
+  height: 44px;
+}
+
+.icon-gold-badge--sm svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sur fond sombre Bleu Nuit, la pastille reste subtile avec filet Or */
+.surface-navy .icon-gold-badge {
+  background-color: rgba(207, 166, 88, 0.08);
+  border-color: rgba(207, 166, 88, 0.45);
+}
+
+/* ==========================================================================
+   LOGO OFFICIEL V4.5 — ZONE DE PROTECTION (CLEARSPACE D/4) & TAILLES MINIMALES
+   Aucune ombre diffuse extérieure ni halo
+   ========================================================================== */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.cercle-seal-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px; /* Zone de protection officielle D/4 pour 64px desktop */
+  flex-shrink: 0;
+}
+
+.cercle-seal-img {
+  width: 64px;
+  height: 64px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  transition: width var(--transition-smooth), height var(--transition-smooth);
+}
+
+@media (max-width: 767px) {
+  .cercle-seal-wrap {
+    padding: 12px; /* D/4 pour 48px mobile */
+  }
+  .cercle-seal-img {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.is-scrolled .cercle-seal-wrap {
+  padding: 13px; /* D/4 pour 52px sticky header */
+}
+
+.is-scrolled .cercle-seal-img {
+  width: 52px;
+  height: 52px;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-wordmark-main {
+  font-family: var(--font-serif-titles);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--miremont-cream);
+}
+
+.brand-wordmark-sub {
+  font-family: var(--font-sans-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--miremont-gold-ui);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   BOUTONS D'ACTION (CTA) — CONFORMES WCAG 2.1 & CIBLES >= 44PX
+   ========================================================================== */
+.btn-miremont {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 26px;
+  font-family: var(--font-sans-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-smooth),
+              color var(--transition-smooth),
+              border-color var(--transition-smooth),
+              transform var(--transition-smooth);
+}
+
+.btn-miremont:active {
+  transform: translateY(1px);
+}
+
+.btn-primary-parent {
+  background-color: var(--miremont-gold-ui);
+  color: var(--miremont-charcoal);
+  border-color: var(--miremont-gold-ui);
+}
+
+.btn-primary-parent:hover {
+  background-color: var(--miremont-gold-light);
+  border-color: var(--miremont-gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-primary-navy {
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  border-color: var(--miremont-blue-night);
+}
+
+.btn-primary-navy:hover {
+  background-color: #0b2d56;
+  transform: translateY(-1px);
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--miremont-cream);
+  border-color: rgba(207, 166, 88, 0.72);
+}
+
+.btn-ghost-light:hover {
+  background-color: rgba(207, 166, 88, 0.14);
+  border-color: var(--miremont-gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-ghost-dark {
+  background-color: transparent;
+  color: var(--miremont-blue-night);
+  border-color: var(--miremont-blue-night);
+}
+
+.btn-ghost-dark:hover {
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  transform: translateY(-1px);
+}
+
+/* Boutons sectoriels normés (texte en Crème Papier #F5F0E6, zéro blanc pur) */
+.btn-pillar-business {
+  background-color: var(--miremont-slate);
+  color: var(--miremont-cream);
+  border-color: var(--miremont-slate);
+}
+.btn-pillar-business:hover {
+  background-color: #5b6a7a;
+  transform: translateY(-1px);
+}
+
+.btn-pillar-events {
+  background-color: var(--miremont-champagne);
+  color: var(--miremont-charcoal);
+  border-color: var(--miremont-champagne);
+}
+.btn-pillar-events:hover {
+  background-color: #dec6a7;
+  transform: translateY(-1px);
+}
+
+.btn-pillar-academy {
+  background-color: var(--miremont-bordeaux);
+  color: var(--miremont-cream);
+  border-color: var(--miremont-bordeaux);
+}
+.btn-pillar-academy:hover {
+  background-color: #491323;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   HEADER INSTITUTIONNEL & NAVIGATION ACCESSIBLE
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  border-bottom: 1px solid var(--border-on-navy);
+  transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 28px rgba(0, 15, 34, 0.28);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 84px;
+  transition: min-height var(--transition-smooth);
+}
+
+.is-scrolled .header-inner {
+  min-height: 70px;
+}
+
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .nav-desktop {
+    display: flex;
+  }
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--miremont-cream);
+  text-decoration: none;
+  transition: color var(--transition-smooth);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background-color: var(--miremont-gold-ui);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-smooth);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--miremont-gold-light);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Menu déroulant accessible */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 2px;
+  background: none;
+  border: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--miremont-cream);
+  cursor: pointer;
+  transition: color var(--transition-smooth);
+}
+
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn[aria-expanded="true"] {
+  color: var(--miremont-gold-light);
+}
+
+.nav-dropdown-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition-smooth);
+}
+
+.nav-dropdown-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -12px;
+  min-width: 230px;
+  padding: 10px 0;
+  background-color: var(--miremont-blue-night);
+  border: 1px solid var(--border-on-navy);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 18px 36px rgba(0, 12, 28, 0.42);
+  z-index: 120;
+}
+
+.nav-dropdown-panel[hidden] {
+  display: none;
+}
+
+.nav-dropdown-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  color: var(--miremont-cream);
+  text-decoration: none;
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+.nav-dropdown-panel a:hover {
+  background-color: rgba(207, 166, 88, 0.12);
+  color: var(--miremont-gold-light);
+}
+
+.header-utils {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-select {
+  min-height: 44px;
+  min-width: 62px;
+  padding: 0 10px;
+  background-color: rgba(245, 240, 230, 0.06);
+  color: var(--miremont-cream);
+  border: 1px solid rgba(207, 166, 88, 0.48);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.lang-select option {
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+}
+
+.btn-header-member {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .btn-header-member {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Bouton burger mobile >= 44x44 */
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgba(207, 166, 88, 0.55);
+  border-radius: var(--radius-sm);
+  color: var(--miremont-cream);
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+/* Panneau mobile : STRICTEMENT masqué avec display:none / visibility:hidden quand fermé */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  padding: var(--space-3);
+  overflow-y: auto;
+  visibility: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+  visibility: hidden;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-on-navy);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  padding: var(--space-3) 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 4px;
+  font-family: var(--font-serif-titles);
+  font-size: 1.25rem;
+  color: var(--miremont-cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-on-navy-subtle);
+}
+
+.mobile-nav-list a.is-sub {
+  font-family: var(--font-sans-body);
+  font-size: 0.95rem;
+  padding-left: var(--space-3);
+  color: rgba(245, 240, 230, 0.85);
+}
+
+/* ==========================================================================
+   SURFACES & SECTIONS
+   ========================================================================== */
+.surface-cream {
+  background-color: var(--miremont-cream);
+  color: var(--miremont-charcoal);
+}
+
+.surface-navy {
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+}
+
+.section-pad {
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: var(--space-12);
+  }
+}
+
+.text-muted {
+  color: var(--miremont-taupe);
+}
+
+.surface-navy .text-muted {
+  color: rgba(245, 240, 230, 0.8);
+}
+
+/* ==========================================================================
+   ANIMATIONS DISCRÈTES AU SCROLL (JAMAIS D'OPACITÉ 0 BLOQUANTE)
+   ========================================================================== */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-ready [data-reveal="left"] {
+  transform: translateX(-18px);
+}
+
+.js-ready [data-reveal="right"] {
+  transform: translateX(18px);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   CARROUSEL ACCESSIBLE (PAUSE/LECTURE + FLÈCHES CLAVIER + ARIA)
+   ========================================================================== */
+.m-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.m-carousel-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.m-carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  margin: 0;
+}
+
+.m-carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-2);
+}
+
+.m-carousel-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background-color: transparent;
+  border: 1px solid var(--border-on-navy);
+  border-radius: var(--radius-sm);
+  color: var(--miremont-cream);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.surface-cream .m-carousel-btn {
+  color: var(--miremont-blue-night);
+  border-color: var(--border-on-cream-strong);
+}
+
+.m-carousel-btn:hover {
+  background-color: rgba(207, 166, 88, 0.16);
+  border-color: var(--miremont-gold-ui);
+}
+
+.m-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-carousel-dot {
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-carousel-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--miremont-gold-ui);
+  background-color: transparent;
+  transition: background-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.m-carousel-dot[aria-current="true"]::before {
+  background-color: var(--miremont-gold-ui);
+  transform: scale(1.15);
+}
+
+.surface-cream .m-carousel-dot::before {
+  border-color: var(--miremont-blue-night);
+}
+
+.surface-cream .m-carousel-dot[aria-current="true"]::before {
+  background-color: var(--miremont-blue-night);
+}
+
+/* ==========================================================================
+   LECTEUR VIDÉO À LA DEMANDE (0 OCTET AVANT CLIC)
+   ========================================================================== */
+.video-facade {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-on-navy);
+  background-color: var(--miremont-blue-deep);
+  aspect-ratio: 16 / 9;
+}
+
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84);
+  transition: transform 0.6s ease, filter 0.35s ease;
+}
+
+.video-facade:hover img {
+  transform: scale(1.02);
+  filter: brightness(0.92);
+}
+
+.video-play-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(0, 31, 63, 0.12) 0%, rgba(0, 31, 63, 0.65) 100%);
+  border: none;
+  color: var(--miremont-cream);
+  cursor: pointer;
+}
+
+.video-play-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--miremont-blue-night);
+  border: 2px solid var(--miremont-gold-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+.video-play-btn:hover .video-play-circle {
+  transform: scale(1.06);
+  background-color: var(--miremont-gold-ui);
+}
+
+.video-play-btn:hover .video-play-circle svg {
+  fill: var(--miremont-blue-night);
+}
+
+.video-play-circle svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--miremont-gold-ui);
+  margin-left: 3px;
+}
+
+.video-play-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 31, 63, 0.82);
+  border: 1px solid var(--border-on-navy);
+}
+
+.video-facade video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   PIED DE PAGE INSTITUTIONNEL (BLEU NUIT STRICT #001F3F)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  border-top: 1px solid var(--border-on-navy);
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-6);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.footer-heading {
+  font-family: var(--font-serif-titles);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--miremont-cream);
+  margin-bottom: var(--space-2);
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.92rem;
+  color: rgba(245, 240, 230, 0.82);
+  text-decoration: none;
+  transition: color var(--transition-smooth);
+}
+
+.footer-list a:hover {
+  color: var(--miremont-gold-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-bottom {
+  margin-top: var(--space-8);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-on-navy-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  color: rgba(245, 240, 230, 0.72);
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.footer-legal-links a {
+  text-decoration: none;
+  color: rgba(245, 240, 230, 0.78);
+}
+
+.footer-legal-links a:hover {
+  color: var(--miremont-gold-light);
+}
+
+/* ==========================================================================
+   BANDEAU D'APERÇU MAQUETTE DISCRET (NAVIGATION ENTRE LES 3 MODÈLES)
+   ========================================================================== */
+.preview-ribbon {
+  background-color: var(--miremont-blue-deep);
+  color: var(--miremont-cream);
+  border-bottom: 1px solid var(--border-on-navy);
+  font-size: 0.8125rem;
+}
+
+.preview-ribbon-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+}
+
+.preview-ribbon-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid rgba(207, 166, 88, 0.35);
+  color: var(--miremont-cream);
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+.preview-pill:hover {
+  background-color: rgba(207, 166, 88, 0.16);
+}
+
+.preview-pill[aria-current="page"] {
+  background-color: var(--miremont-gold-ui);
+  color: var(--miremont-charcoal);
+  border-color: var(--miremont-gold-ui);
+  font-weight: 600;
+}
+
+.lang-toast {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 200;
+  padding: 12px 18px;
+  background-color: var(--miremont-blue-night);
+  color: var(--miremont-cream);
+  border: 1px solid var(--miremont-gold-ui);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  box-shadow: 0 12px 30px rgba(0, 15, 34, 0.35);
+}
+
+.lang-toast[hidden] {
+  display: none;
+}
+
+/* Utilitaires sobres pour éviter tout style inline dans le HTML */
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.pt-0 { padding-top: 0; }
+.pl-0 { padding-left: 0; }
+
+.footer-seal-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.footer-sig {
+  margin-top: 8px;
+  font-size: 2rem;
+}
+
+.seal-accent-sm {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.text-meta-sm {
+  font-size: 0.875rem;
+  margin-top: 4px;
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#143D69"/>
+      <stop offset="60%" stop-color="#001F3F"/>
+      <stop offset="100%" stop-color="#000E1F"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F5E2B3"/>
+      <stop offset="50%" stop-color="#CFA658"/>
+      <stop offset="100%" stop-color="#967232"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="245" fill="none" stroke="url(#gold)" stroke-width="5" opacity="0.85"/>
+  <circle cx="300" cy="300" r="230" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.45"/>
+  <text x="300" y="330" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="148" fill="url(#gold)" letter-spacing="8">GLB</text>
+</svg>

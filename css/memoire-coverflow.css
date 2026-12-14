@@ -1,0 +1,677 @@
+/* ==========================================================================
+   MODÈLE A — Mémoire du Château : Club Privé & Coverflow 3D
+   Charte stricte (8 couleurs normatives uniquement, zéro blanc pur #FFFFFF) :
+   Bleu Nuit Strict #001F3F (unique bleu), Crème #F5F0E6, Or #CFA658,
+   Charbon #2C2C2C, Taupe #6B5B4D.
+   Référence : Modèle 4 « Club Privé » + Proposition 3 (Boudoir Bleu Nuit).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/memoire/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/memoire/fonts/PlayfairDisplay-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/memoire/fonts/PlayfairDisplay-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+:root {
+  --navy: #001F3F;
+  --cream: #F5F0E6;
+  --cream-tint: rgba(107, 91, 77, 0.07);
+  --gold: #CFA658;
+  --charcoal: #2C2C2C;
+  --taupe: #6B5B4D;
+  --border-on-cream: rgba(107, 91, 77, 0.22);
+  --border-on-navy: rgba(207, 166, 88, 0.34);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.container-miremont {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.m4-title-bar {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.18;
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid var(--gold);
+}
+
+/* Header Club Privé */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--navy);
+  border-bottom: 1px solid var(--border-on-navy);
+  padding: 14px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 52px; height: 52px; object-fit: contain; }
+.brand h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+}
+.brand span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.model-nav { display: flex; gap: 10px; }
+.model-link {
+  text-decoration: none;
+  color: var(--cream);
+  border: 1px solid var(--border-on-navy);
+  padding: 8px 18px;
+  border-radius: 2px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.model-link:hover { border-color: var(--gold); color: var(--gold); }
+.model-link.active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   1. PATRIMOINE & ORIGINES — FOND CRÈME #F5F0E6 (Réf. Modèle 4)
+   ========================================================================== */
+.intro-section {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: 76px 0 80px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.intro-copy h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+
+.intro-copy p {
+  color: var(--charcoal);
+  font-size: 1.02rem;
+  margin-bottom: 16px;
+}
+
+.m4-framed-photo {
+  position: relative;
+  padding: 14px;
+  background: var(--cream);
+  border: 1px solid var(--border-on-cream);
+  box-shadow: 10px 10px 0 0 rgba(207, 166, 88, 0.28);
+}
+
+.m4-framed-photo img {
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+  filter: sepia(10%) contrast(1.03);
+}
+
+.m4-framed-photo figcaption {
+  margin-top: 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--taupe);
+  text-align: center;
+}
+
+/* ==========================================================================
+   2. UNE LIGNÉE FAMILIALE — FOND BLEU NUIT #001F3F + TOILE DE JOUY INVERSÉE
+      EN FILIGRANE DORÉ SUBTIL + FIL D'OR LUMINEUX (Réf. Proposition 3)
+   ========================================================================== */
+.coverflow-section {
+  position: relative;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 84px 0 92px;
+  overflow: hidden;
+  border-top: 1px solid var(--border-on-navy);
+  border-bottom: 1px solid var(--border-on-navy);
+}
+
+/* Papier peint Toile de Jouy inversé en filigrane doré subtil */
+.boudoir-wallpaper {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/memoire/patterns/toile-de-jouy.jpg');
+  background-repeat: repeat;
+  background-size: 460px auto;
+  opacity: 0.08;
+  filter: invert(1) sepia(40%) saturate(1.4) hue-rotate(8deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.coverflow-section > .container-miremont,
+.coverflow-stage,
+.cf-thread-bar,
+.cf-dots {
+  position: relative;
+  z-index: 2;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.section-heading .gold-rule {
+  width: 64px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 0 auto;
+}
+
+/* Fil d'or lumineux chronologique */
+.cf-thread-bar {
+  max-width: 740px;
+  margin: 0 auto 34px;
+  padding: 0 24px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cf-thread-track {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 10px;
+  height: 2px;
+  background: rgba(207, 166, 88, 0.24);
+  z-index: 0;
+}
+
+.cf-thread-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(207, 166, 88, 0.85);
+  transition: width 0.45s ease;
+}
+
+.cf-step-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(245, 240, 230, 0.65);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.88rem;
+  transition: color 0.3s ease;
+}
+
+.cf-step-pearl {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid rgba(207, 166, 88, 0.55);
+  transition: all 0.35s ease;
+}
+
+.cf-step-btn.lit .cf-step-pearl,
+.cf-step-btn.active .cf-step-pearl {
+  background: var(--gold);
+  border-color: var(--cream);
+  box-shadow: 0 0 0 5px rgba(207, 166, 88, 0.22), 0 0 16px rgba(207, 166, 88, 0.9);
+}
+
+.cf-step-btn.active {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Coverflow 3D Stage */
+.coverflow-stage {
+  position: relative;
+  max-width: 1160px;
+  height: 510px;
+  margin: 0 auto;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cf-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  min-height: 465px;
+  margin-left: -195px;
+  margin-top: -232px;
+  background: var(--cream);
+  color: var(--charcoal);
+  border-radius: 2px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.cf-card-media {
+  height: 220px;
+  background: var(--navy);
+  overflow: hidden;
+  border-bottom: 2px solid var(--gold);
+}
+
+.cf-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.cf-card-body {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cf-year {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.cf-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.cf-text {
+  font-size: 0.87rem;
+  color: var(--charcoal);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.cf-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-on-cream);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--taupe);
+}
+
+.cf-pill {
+  background: rgba(207, 166, 88, 0.18);
+  color: var(--navy);
+  padding: 2px 10px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.cf-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cf-nav-btn:hover { background: var(--gold); color: var(--navy); }
+.cf-prev { left: 18px; }
+.cf-next { right: 18px; }
+
+.cf-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.cf-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.cf-dot.active { background: var(--gold); transform: scale(1.25); }
+
+/* ==========================================================================
+   3. ARCHIVES FAMILIALES — FOND CRÈME #F5F0E6 + GALERIE MODÈLE 4 « CLUB PRIVÉ »
+   ========================================================================== */
+.album-section {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: 84px 0;
+}
+
+.album-head h2 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: var(--navy);
+}
+
+.m4-gallery-grid {
+  margin-top: 38px;
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .m4-gallery-grid {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 250px;
+  }
+  .m4-gal-a { grid-column: span 3; }
+  .m4-gal-b { grid-column: span 6; }
+  .m4-gal-c { grid-column: span 3; }
+  .m4-gal-d { grid-column: span 4; }
+  .m4-gal-e { grid-column: span 4; }
+  .m4-gal-f { grid-column: span 4; }
+}
+
+.m4-gal-tile {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--navy);
+  border: 1px solid var(--border-on-cream);
+  min-height: 220px;
+  cursor: pointer;
+}
+
+.m4-gal-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.65s ease;
+}
+
+.m4-gal-tile:hover img {
+  transform: scale(1.04);
+}
+
+.m4-gal-b img {
+  object-position: center 78%;
+}
+
+.m4-gal-tile figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(0, 31, 63, 0) 0%, rgba(0, 31, 63, 0.86) 100%);
+  font-size: 0.82rem;
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   4. FAIT HISTORIQUE & UN TOURNANT HISTORIQUE (Alternance Club Privé)
+   ========================================================================== */
+.stories-section {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 84px 0;
+  border-top: 1px solid var(--border-on-navy);
+  border-bottom: 1px solid var(--border-on-navy);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.story-card {
+  background: rgba(245, 240, 230, 0.05);
+  border: 1px solid var(--border-on-navy);
+  border-radius: 2px;
+  padding: 36px;
+}
+
+.story-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--cream);
+  margin-bottom: 18px;
+}
+
+.story-card p {
+  color: rgba(245, 240, 230, 0.88);
+  font-size: 0.96rem;
+  margin-bottom: 14px;
+}
+
+.story-signature {
+  margin-top: 22px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--gold);
+  text-align: right;
+}
+
+/* ==========================================================================
+   5. LES 3 BLASONS D'ORIGINE — FOND CRÈME #F5F0E6
+   ========================================================================== */
+.blasons-section {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: 84px 0 96px;
+}
+
+.blasons-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+
+.blasons-head h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.blasons-head .gold-rule {
+  width: 64px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 0 auto;
+}
+
+.blasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.blason-card {
+  background: var(--cream-tint);
+  border: 1px solid var(--border-on-cream);
+  border-top: 3px solid var(--gold);
+  border-radius: 2px;
+  padding: 32px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.blason-card img {
+  height: 148px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.blason-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.blason-card p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--taupe);
+  line-height: 1.6;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 31, 63, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 920px; text-align: center; }
+.lightbox-inner img {
+  max-width: 100%;
+  max-height: 78vh;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+}
+.lightbox-inner p {
+  margin-top: 14px;
+  color: var(--cream);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .intro-grid, .stories-grid, .blasons-grid { grid-template-columns: 1fr; }
+  .cf-card { width: 320px; margin-left: -160px; }
+}
+
+/* Intégration native avec en-tête fixe Modèle 4 */
+.intro-section { padding-top: 7.5rem !important; }
+
